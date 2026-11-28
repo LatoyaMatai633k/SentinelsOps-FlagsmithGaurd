@@ -1,0 +1,7 @@
+packages:
+  - 'apps/*'
+  - 'modules/*'
+allowBuilds:
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
