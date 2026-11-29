@@ -80,8 +80,8 @@ export function getFlagsmithConfiguration(): FlagsmithConfiguration {
 
   if (
     !/^[1-9]\d*$/.test(projectId)
-    || !/^[1-9]\d*$/.test(developmentEnvironmentId)
-    || !/^[1-9]\d*$/.test(productionEnvironmentId)
+    || !developmentEnvironmentId
+    || !productionEnvironmentId
     || developmentEnvironmentId === productionEnvironmentId
     || !values.apiToken!.trim()
     || /[\r\n]/.test(values.apiToken!)

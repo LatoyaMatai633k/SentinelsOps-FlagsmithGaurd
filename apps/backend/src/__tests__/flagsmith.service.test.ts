@@ -26,7 +26,7 @@ function featurePage(environmentId: string) {
       name,
       environment_feature_state: {
         id: index + 100,
-        enabled: environmentId === '200' ? index % 2 === 0 : index % 2 !== 0,
+        enabled: environmentId === '9ihQ7CFFZRx78vRkbnh9c3' ? index % 2 === 0 : index % 2 !== 0,
       },
     })),
   }
@@ -36,8 +36,8 @@ beforeEach(() => {
   vi.stubEnv('FLAGSMITH_API_URL', 'http://localhost:8000/api/v1')
   vi.stubEnv('FLAGSMITH_API_TOKEN', apiToken)
   vi.stubEnv('FLAGSMITH_PROJECT_ID', '42')
-  vi.stubEnv('FLAGSMITH_DEVELOPMENT_ENVIRONMENT_ID', '200')
-  vi.stubEnv('FLAGSMITH_PRODUCTION_ENVIRONMENT_ID', '300')
+  vi.stubEnv('FLAGSMITH_DEVELOPMENT_ENVIRONMENT_ID', '9ihQ7CFFZRx78vRkbnh9c3')
+  vi.stubEnv('FLAGSMITH_PRODUCTION_ENVIRONMENT_ID', 'hFP2Zc3q2d2YUFBCrahFgC')
   featureNames = [...REQUIRED_FLAG_NAMES]
 
   fetchMock.mockReset()
@@ -50,8 +50,8 @@ beforeEach(() => {
 
     if (url.pathname === '/api/v1/projects/42/environments/') {
       return jsonResponse([
-        { id: 200, name: 'Development', project: 42, api_key: 'must-not-be-returned' },
-        { id: 300, name: 'Production', project: 42, api_key: 'must-not-be-returned' },
+        { id: '9ihQ7CFFZRx78vRkbnh9c3', name: 'Development', project: 42, api_key: 'must-not-be-returned' },
+        { id: 'hFP2Zc3q2d2YUFBCrahFgC', name: 'Production', project: 42, api_key: 'must-not-be-returned' },
       ])
     }
 
@@ -108,7 +108,7 @@ describe('Flagsmith management service', () => {
       .map(([input]) => new URL(String(input)))
       .find((url) => url.pathname.endsWith('/features/'))
 
-    expect(featureRequest?.searchParams.get('environment')).toBe('300')
+    expect(featureRequest?.searchParams.get('environment')).toBe('hFP2Zc3q2d2YUFBCrahFgC')
   })
 
   it('fails safely when a required flag is missing', async () => {
@@ -157,8 +157,8 @@ describe('Flagsmith management service', () => {
     )
     fetchMock.mockImplementationOnce(async () =>
       jsonResponse([
-        { id: 200, name: 'Development', project: 42 },
-        { id: 300, name: 'Production', project: 42 },
+        { id: '9ihQ7CFFZRx78vRkbnh9c3', name: 'Development', project: 42 },
+        { id: 'hFP2Zc3q2d2YUFBCrahFgC', name: 'Production', project: 42 },
       ]),
     )
     fetchMock.mockImplementationOnce(async (input) => {
