@@ -1,17 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --background: #050505;
-  --foreground: #f5f5f5;
-  --panel: rgba(17, 17, 17, 0.88);
-  --panel-soft: rgba(255, 255, 255, 0.04);
-  --line: rgba(255, 15, 123, 0.18);
-  --hot: #ff0f7b;
-  --hot-2: #ff2d95;
-  --ok: #00c878;
-  --warn: #ffb800;
-  --info: #6496ff;
-  --muted: rgba(245, 245, 245, 0.58);
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #202820;
+  --panel: #ffffff;
+  --panel-soft: #f6f8f6;
+  --line: #dde5de;
+  --primary: #245c3a;
+  --secondary: #3f7651;
+  --pale-green: #e8f0e9;
+  --ok: #245c3a;
+  --warn: #e99a22;
+  --danger: #c93636;
+  --danger-bg: #fce8e8;
+  --muted: #68736b;
 }
 
 @theme inline {
@@ -34,6 +37,10 @@ body {
   min-height: 100%;
 }
 
+body {
+  color: var(--foreground);
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -46,6 +53,138 @@ input {
 
 button {
   cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  color: var(--foreground);
+  background-color: #ffffff;
+  border-color: var(--line);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+
+/* Keep legacy utility-heavy screens aligned with the shared light palette. */
+[class*="bg-[#050505"],
+[class*="bg-[#0a0a0f"],
+[class*="bg-[rgba(5,5,5"],
+[class*="bg-[rgba(17,17"],
+[class*="bg-[rgba(22,22"] {
+  background-color: #ffffff !important;
+  background-image: none !important;
+}
+
+[class*="bg-[rgba(255,15,123"],
+[class*="bg-[rgba(100,150,255"],
+[class*="bg-[rgba(0,200,120"] {
+  background-color: var(--pale-green) !important;
+  background-image: none !important;
+}
+
+[class*="bg-[rgba(255,184,0"],
+[class*="bg-[rgba(255,100,0"],
+[class*="bg-[rgba(255,145,0"] {
+  background-color: #fff1d6 !important;
+}
+
+[class*="bg-[rgba(255,23,68"] {
+  background-color: var(--danger-bg) !important;
+}
+
+[class*="bg-[rgba(255,255,255"] {
+  background-color: #f6f8f6 !important;
+}
+
+[class*="border-[rgba(255,15,123"],
+[class*="border-[rgba(255,255,255"],
+[class*="divide-[rgba(255,255,255"] {
+  border-color: var(--line) !important;
+}
+
+[class*="border-[rgba(255,184,0"],
+[class*="border-[rgba(255,100,0"],
+[class*="border-[rgba(255,145,0"] {
+  border-color: #e99a22 !important;
+}
+
+[class*="border-[rgba(255,23,68"] {
+  border-color: var(--danger) !important;
+}
+
+[class*="text-[rgba(245,245,245"],
+[class*="text-[rgba(255,255,255"] {
+  color: var(--foreground) !important;
+}
+
+[class*="text-[#ff0f7b"],
+[class*="text-[#ff2d95"],
+[class*="text-[#00c878"],
+[class*="text-[#00e676"] {
+  color: var(--primary) !important;
+}
+
+[class*="text-[#ff6400"],
+[class*="text-[#ffb800"],
+[class*="text-[#ff9100"] {
+  color: #a96800 !important;
+}
+
+[class*="text-[#ff1744"] {
+  color: var(--danger) !important;
+}
+
+[class*="text-[#6496ff"],
+[class*="text-[#00b0ff"] {
+  color: var(--muted) !important;
+}
+
+[class*="border-[#ff0f7b"],
+[class*="border-[#ff6400"] {
+  border-color: var(--line) !important;
+}
+
+[class*="bg-[#ff0f7b"],
+[class*="bg-[#00c878"],
+[class*="bg-[#00e676"] {
+  background-color: var(--primary) !important;
+}
+
+[class*="bg-[#ff6400"],
+[class*="bg-[#ffb800"],
+[class*="bg-[#ff9100"] {
+  background-color: #e99a22 !important;
+}
+
+[class*="bg-[#ff1744"] {
+  background-color: var(--danger) !important;
+}
+
+[class*="border-[#0a0a0f"] {
+  border-color: var(--pale-green) !important;
+}
+
+[class*="bg-gradient"],
+[class*="before:bg-gradient"],
+[class*="after:bg-gradient"] {
+  background-image: none !important;
+}
+
+[class*="backdrop-blur"] {
+  backdrop-filter: none !important;
+}
+
+[class*="shadow-[0_0_20px_rgba(255,15,123"],
+[class*="shadow-[0_4px_24px_rgba(0,0,0"],
+[class*="shadow-[0_0_40px_rgba(255,15,123"] {
+  box-shadow: 0 1px 3px rgba(32, 40, 32, 0.08), 0 4px 12px rgba(32, 40, 32, 0.04) !important;
 }
 
 @keyframes pulseGlow {

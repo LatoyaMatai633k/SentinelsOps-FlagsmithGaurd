@@ -1,6 +1,6 @@
 // src/routes/ai.routes.ts
 import { Router } from "express";
-import { analyzeProcurementDocument } from "../services/gemini.service";
+import { analyzeProcurementDocument } from "../services/openrouter.service";
 import { supabase } from "../lib/supabase";
 import { inspectWithLobsterTrap } from "../services/lobster-trap.adapter";
 
@@ -32,7 +32,7 @@ router.post("/analyze-document", async (req, res) => {
     }
     // ────────────────────────────────────────────────────────
 
-    // Analyze document using Gemini
+    // Analyze document using the configured OpenRouter provider
     const analysis = await analyzeProcurementDocument(documentText);
 
     // Save result to Supabase

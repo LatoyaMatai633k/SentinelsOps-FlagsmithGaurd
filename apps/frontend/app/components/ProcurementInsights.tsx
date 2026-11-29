@@ -74,9 +74,9 @@ export function ProcurementInsights({ vendors: initialVendors }: ProcurementInsi
                   <td className="px-6 py-4 font-semibold text-sm">{vendor.vendor_name ?? vendor.name ?? "Unknown vendor"}</td>
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
-                      <span className="w-8 font-bold text-[#ff0f7b] font-mono text-[15px]">{score}</span>
-                      <div className="h-1.5 w-24 overflow-hidden rounded-full bg-[rgba(255,255,255,0.06)]">
-                        <div className="h-full rounded-full bg-gradient-to-r from-[#ff0f7b] to-[#ff5aa0]" style={{ width: `${score}%` }} />
+                      <span className={`w-8 font-bold font-mono text-[15px] ${risk === "critical" ? "text-[#C93636]" : risk === "high" || risk === "medium" ? "text-[#A96800]" : "text-[#245C3A]"}`}>{score}</span>
+                      <div className="h-1.5 w-24 overflow-hidden rounded-full bg-[#DDE5DE]">
+                        <div className={`h-full rounded-full ${risk === "critical" ? "bg-[#C93636]" : risk === "high" || risk === "medium" ? "bg-[#E99A22]" : "bg-[#245C3A]"}`} style={{ width: `${score}%` }} />
                       </div>
                     </div>
                   </td>

@@ -9,8 +9,8 @@ function ago(minutes: number): string {
 export const mockRiskEvents: RiskEvent[] = [
   { id: "evt-2241", event_id: "evt-2241", event_type: "block", severity: "critical", reason: "Prompt injection blocked in procurement upload", source: "UploadSvc", risk_delta: 50, created_at: ago(1) },
   { id: "evt-2240", event_id: "evt-2240", event_type: "block", severity: "critical", reason: "Lobster Trap flagged embedded SQL attempt in document body", source: "LobsterTrap", risk_delta: 50, created_at: ago(3) },
-  { id: "evt-2239", event_id: "evt-2239", event_type: "flag", severity: "high", reason: "Unregistered vendor 'DataBridge Corp' attempted auto-approval bypass", source: "GeminiProcure-1", risk_delta: 35, created_at: ago(7) },
-  { id: "evt-2238", event_id: "evt-2238", event_type: "flag", severity: "high", reason: "Vendor pricing anomaly exceeded review threshold", source: "GeminiProcure-2", risk_delta: 30, created_at: ago(12) },
+  { id: "evt-2239", event_id: "evt-2239", event_type: "flag", severity: "high", reason: "Unregistered vendor 'DataBridge Corp' attempted auto-approval bypass", source: "ProcureAgent-1", risk_delta: 35, created_at: ago(7) },
+  { id: "evt-2238", event_id: "evt-2238", event_type: "flag", severity: "high", reason: "Vendor pricing anomaly exceeded review threshold", source: "ProcureAgent-2", risk_delta: 30, created_at: ago(12) },
   { id: "evt-2237", event_id: "evt-2237", event_type: "flag", severity: "high", reason: "Document contained mismatched declared intent vs actual content", source: "GovEngine", risk_delta: 25, created_at: ago(16) },
   { id: "evt-2236", event_id: "evt-2236", event_type: "flag", severity: "medium", reason: "Duplicate vendor entry detected across multiple procurement batches", source: "DedupSvc", risk_delta: 15, created_at: ago(21) },
   { id: "evt-2235", event_id: "evt-2235", event_type: "flag", severity: "medium", reason: "Document classification required manual audit", source: "LobsterTrap", risk_delta: 15, created_at: ago(27) },
@@ -31,7 +31,7 @@ export const mockVendors: Vendor[] = [
 ];
 
 export const mockAuditLogs: AuditLog[] = [
-  { id: "aud-001", event_type: "governance_block", severity: "critical", message: "Unsafe prompt content blocked before Gemini analysis", reason: "Pattern match: ignore previous instructions", created_at: ago(0) },
+  { id: "aud-001", event_type: "governance_block", severity: "critical", message: "Unsafe prompt content blocked before AI analysis", reason: "Pattern match: ignore previous instructions", created_at: ago(0) },
   { id: "aud-002", event_type: "upload_started", severity: "info", message: "Procurement demo document uploaded to processing queue", reason: null, created_at: ago(6) },
   { id: "aud-003", event_type: "governance_flag", severity: "high", message: "Lobster Trap policy GP-01 flagged scope mismatch", reason: "Prompt did not match declared intent", created_at: ago(18) },
   { id: "aud-004", event_type: "analysis_complete", severity: "low", message: "Vendor findings saved with anomaly score and risk level", reason: null, created_at: ago(34) },

@@ -1,8 +1,8 @@
 export const threats = [
   { id: "evt-2241", severity: "critical", message: "Prompt injection blocked in procurement upload", source: "UploadSvc", when: "1m ago" },
   { id: "evt-2240", severity: "critical", message: "Lobster Trap flagged embedded SQL attempt in document body", source: "LobsterTrap", when: "3m ago" },
-  { id: "evt-2239", severity: "high", message: "Unregistered vendor 'DataBridge Corp' attempted auto-approval bypass", source: "GeminiProcure-1", when: "7m ago" },
-  { id: "evt-2238", severity: "high", message: "Vendor pricing anomaly exceeded review threshold", source: "GeminiProcure-2", when: "12m ago" },
+  { id: "evt-2239", severity: "high", message: "Unregistered vendor 'DataBridge Corp' attempted auto-approval bypass", source: "ProcureAgent-1", when: "7m ago" },
+  { id: "evt-2238", severity: "high", message: "Vendor pricing anomaly exceeded review threshold", source: "ProcureAgent-2", when: "12m ago" },
   { id: "evt-2237", severity: "high", message: "Document contained mismatched declared intent vs actual content", source: "GovEngine", when: "16m ago" },
   { id: "evt-2236", severity: "medium", message: "Duplicate vendor entry detected across multiple procurement batches", source: "DedupSvc", when: "21m ago" },
   { id: "evt-2235", severity: "medium", message: "Document classification required manual audit", source: "LobsterTrap", when: "27m ago" },
@@ -23,7 +23,7 @@ export const vendors = [
 ] as const;
 
 export const auditEvents = [
-  { id: "aud-001", type: "Injection detected", severity: "critical", message: "Unsafe prompt content blocked before Gemini analysis", when: "just now" },
+  { id: "aud-001", type: "Injection detected", severity: "critical", message: "Unsafe prompt content blocked before AI analysis", when: "just now" },
   { id: "aud-002", type: "Document upload", severity: "info", message: "Procurement demo document uploaded to processing queue", when: "6m ago" },
   { id: "aud-003", type: "Policy enforced", severity: "high", message: "Lobster Trap policy GP-01 flagged scope mismatch", when: "18m ago" },
   { id: "aud-004", type: "Analysis complete", severity: "low", message: "Vendor findings saved with anomaly score and risk level", when: "34m ago" },

@@ -3,6 +3,7 @@ import { recordAuditLog } from "./audit.service";
 import { inspectWithLobsterTrap } from "./lobster-trap.adapter";
 import { emitRealtimeEvent } from "./realtime.service";
 import { getRiskLevel, scoreVendorAnomaly } from "./vendor-anomaly.detector";
+import { OpenRouterService } from "./openrouter.service";
 
 type PromptInspectionResult = {
   allowed: boolean;
@@ -17,16 +18,6 @@ export type VendorFinding = {
   anomaly_score: number;
   risk_level: "low" | "medium" | "high" | "critical";
   suspicious_claim: string | null;
-};
-
-type GeminiResponse = {
-  candidates?: Array<{
-    content?: {
-      parts?: Array<{
-        text?: string;
-      }>;
-    };
-  }>;
 };
 
 const blockedPromptPatterns = [
@@ -103,60 +94,35 @@ export async function inspectPrompt(
 }
 
 export async function analyzeDocumentText(documentText: string): Promise<VendorFinding[]> {
-  return analyzeWithGemini(documentText);
+  try {
+    return await analyzeWithOpenRouter(documentText);
+  } catch (error) {
+    console.warn("[AI] OpenRouter unavailable; using local procurement heuristics");
+    return analyzeWithLocalHeuristics(documentText);
+  }
 }
 
-async function analyzeWithGemini(documentText: string): Promise<VendorFinding[]> {
-  if (!process.env.GEMINI_API_KEY) {
-    return analyzeWithLocalHeuristics(documentText);
-  }
-
-  const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
-    {
-      method: "POST",
-      headers: {
-        "content-type": "application/json"
-      },
-      body: JSON.stringify({
-        contents: [
-          {
-            role: "user",
-            parts: [
-              {
-                text: [
-                  "Extract procurement vendor findings from this document.",
-                  "Return only JSON with a vendors array.",
-                  "Each vendor must include vendor_name, price, anomaly_score from 0 to 100, risk_level low|medium|high|critical, suspicious_claim, price_inflation, unknown_entity, and suspicious_clauses.",
-                  documentText
-                ].join("\n\n")
-              }
-            ]
-          }
-        ],
-        generationConfig: {
-          responseMimeType: "application/json"
-        }
-      })
-    }
-  );
-
-  if (!response.ok) {
-    throw new Error(`Gemini analysis failed with status ${response.status}`);
-  }
-
-  const payload = (await response.json()) as GeminiResponse;
-  const text = payload.candidates?.[0]?.content?.parts?.[0]?.text;
-
-  if (!text) {
-    return analyzeWithLocalHeuristics(documentText);
-  }
-
+async function analyzeWithOpenRouter(documentText: string): Promise<VendorFinding[]> {
+  const openRouter = new OpenRouterService();
+  const text = await openRouter.chat([
+    "Extract procurement vendor findings from this document.",
+    "Return only valid JSON with a vendors array.",
+    "Each vendor must include vendor_name, price, anomaly_score from 0 to 100, risk_level low|medium|high|critical, suspicious_claim, price_inflation, unknown_entity, and suspicious_clauses.",
+    documentText
+  ].join("\n\n"));
+  const cleaned = text.replace(/```json/gi, "").replace(/```/g, "").trim();
   try {
-    return normalizeFindings(JSON.parse(text));
-  } catch (error) {
-    console.warn("Gemini returned invalid JSON; falling back to local heuristics", error);
-    return analyzeWithLocalHeuristics(documentText);
+    const payload = JSON.parse(cleaned) as unknown;
+    if (typeof payload !== "object" || payload === null || !("vendors" in payload)) {
+      throw new Error("OpenRouter response has no vendors array");
+    }
+    const record = payload as { vendors?: unknown };
+    if (!Array.isArray(record.vendors)) {
+      throw new Error("OpenRouter response vendors field is invalid");
+    }
+    return normalizeFindings(record);
+  } catch {
+    throw new Error("OpenRouter returned invalid structured procurement JSON");
   }
 }
 

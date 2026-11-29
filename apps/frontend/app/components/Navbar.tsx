@@ -14,10 +14,10 @@ export function Navbar() {
 
   return (
     <>
-      <aside className="fixed inset-y-0 left-0 z-20 hidden w-[260px] border-r border-[rgba(255,15,123,0.14)] bg-[#0a0a0f] lg:flex lg:flex-col">
-        <Link href="/" className="border-b border-[rgba(255,15,123,0.14)] px-5 py-5">
-          <div className="text-[18px] font-black tracking-[0.24em] text-white">SENTINELOPS</div>
-          <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[rgba(245,245,245,0.42)]">
+      <aside className="fixed inset-y-0 left-0 z-20 hidden w-[260px] border-r border-[#DDE5DE] bg-white lg:flex lg:flex-col">
+        <Link href="/" className="border-b border-[#DDE5DE] px-5 py-5">
+          <div className="text-[18px] font-black tracking-[0.12em] text-[#245C3A]">SENTINELOPS</div>
+          <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#68736B]">
             Procurement command
           </div>
         </Link>
@@ -30,8 +30,8 @@ export function Navbar() {
                 href={item.href}
                 className={`mb-1 flex items-center gap-3 rounded-md border-l-[3px] px-3 py-3 text-sm transition ${
                   active
-                    ? "border-[#ff0f7b] bg-[rgba(255,15,123,0.1)] text-[#ff0f7b]"
-                    : "border-transparent text-[rgba(245,245,245,0.68)] hover:bg-[rgba(255,15,123,0.06)] hover:text-white"
+                    ? "border-[#245C3A] bg-[#E8F0E9] text-[#245C3A]"
+                    : "border-transparent text-[#68736B] hover:bg-[#F6F8F6] hover:text-[#202820]"
                 }`}
               >
                 <span className="w-5 text-center text-base">{item.icon}</span>
@@ -40,26 +40,26 @@ export function Navbar() {
             );
           })}
         </nav>
-        <div className="border-t border-[rgba(255,15,123,0.14)] p-4">
+        <div className="border-t border-[#DDE5DE] p-4">
           <div className="flex items-center gap-3">
-            <div className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-[#ff0f7b] to-[#ff2d95] text-xs font-bold">
+            <div className="grid h-9 w-9 place-items-center rounded-full bg-[#E8F0E9] text-xs font-bold text-[#245C3A]">
               SO
             </div>
             <div className="min-w-0">
               <div className="truncate text-sm font-semibold">Ops Analyst</div>
-              <div className="truncate text-[11px] text-[rgba(245,245,245,0.44)]">Governance Console</div>
+              <div className="truncate text-[11px] text-[#68736B]">Governance Console</div>
             </div>
           </div>
         </div>
       </aside>
-      <header className="sticky top-0 z-10 border-b border-[rgba(255,15,123,0.14)] bg-[rgba(5,5,5,0.94)] px-4 py-3 backdrop-blur lg:ml-[260px] lg:px-8">
+      <header className="sticky top-0 z-10 border-b border-[#DDE5DE] bg-white px-4 py-3 lg:ml-[260px] lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[rgba(245,245,245,0.42)]">Live workspace</div>
+            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#68736B]">Live workspace</div>
             <div className="text-lg font-bold">AI procurement intelligence</div>
           </div>
-          <div className="flex items-center gap-2 rounded-full border border-[rgba(0,200,120,0.28)] bg-[rgba(0,200,120,0.08)] px-3 py-1.5 text-xs font-semibold text-[#00c878]">
-            <span className="h-2 w-2 rounded-full bg-[#00c878] shadow-[0_0_10px_#00c878]" />
+          <div className="flex items-center gap-2 rounded-full border border-[#3F7651] bg-[#E8F0E9] px-3 py-1.5 text-xs font-semibold text-[#245C3A]">
+            <span className="h-2 w-2 rounded-full bg-[#245C3A]" />
             Ready
           </div>
         </div>
@@ -70,8 +70,8 @@ export function Navbar() {
               href={item.href}
               className={`rounded-md border px-3 py-2 text-xs ${
                 pathname === item.href || (item.href === "/dashboard" && pathname === "/")
-                  ? "border-[#ff0f7b] bg-[rgba(255,15,123,0.1)] text-[#ff0f7b]"
-                  : "border-[rgba(255,15,123,0.14)] text-[rgba(245,245,245,0.7)]"
+                  ? "border-[#245C3A] bg-[#E8F0E9] text-[#245C3A]"
+                  : "border-[#DDE5DE] text-[#68736B]"
               }`}
             >
               {item.label}

@@ -130,7 +130,7 @@ export default function AuditPage() {
 
                 return (
                   <article key={event.id ?? `${type}-${index}`} className="relative mb-7 last:mb-0">
-                    <div className="absolute -left-[31px] top-1 h-5 w-5 rounded-full border-4 border-[#0a0a0f] bg-[#ff0f7b] shadow-[0_0_16px_rgba(255,15,123,0.8)]" />
+                    <div className="absolute -left-[31px] top-1 h-5 w-5 rounded-full border-4 border-[#E8F0E9] bg-[#245C3A]" />
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex flex-wrap items-center gap-2">
                         <h2 className="m-0 text-base font-bold">{type}</h2>

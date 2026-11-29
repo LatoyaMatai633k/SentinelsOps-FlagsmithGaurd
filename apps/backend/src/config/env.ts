@@ -9,8 +9,7 @@ const required = [
   'SUPABASE_URL',
   'SUPABASE_ANON_KEY',
   'SUPABASE_SERVICE_ROLE_KEY',
-  'GEMINI_API_KEY',
-  'LOBSTER_TRAP_KEY',
+  'OPENROUTER_API_KEY',
 ] as const
 
 type EnvKey = typeof required[number]

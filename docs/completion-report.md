@@ -4,7 +4,7 @@ Generated: 2026-05-18
 
 ## Current Status
 
-SentinelOPS is structurally assembled as a pnpm monorepo with a Next.js frontend, Express backend, Supabase persistence, Socket.IO real-time events, Gemini-backed procurement analysis with deterministic local fallback, and governance inspection heuristics. The production build and test suites for both backend and frontend are currently green.
+SentinelOPS is structurally assembled as a pnpm monorepo with a Next.js frontend, Express backend, Supabase persistence, Socket.IO real-time events, OpenRouter-backed procurement analysis with deterministic local fallback, and governance inspection heuristics. The production build and test suites for both backend and frontend are currently green.
 
 The only intentionally missing platform dependency is the real Lobster Trap integration. A backend adapter seam exists at `apps/backend/src/services/lobster-trap.adapter.ts` so the SDK/API can be plugged in without changing route contracts or frontend screens.
 
@@ -25,7 +25,7 @@ The only intentionally missing platform dependency is the real Lobster Trap inte
 ## Execution Guide Mapping
 
 - Phase 0 foundation: mostly complete. Remaining deployment-specific items are Vercel/Railway env configuration and live URL validation.
-- Phase 1 AI intelligence: functional through Gemini service and the consolidated `analysis.service.ts`; local fallback keeps demos stable without Gemini.
+- Phase 1 AI intelligence: functional through the OpenRouter provider service and the consolidated `analysis.service.ts`; local fallback keeps demos stable if the provider is unavailable.
 - Phase 2 security/governance: functional local governance engine with the Lobster Trap adapter reserved for final vendor integration.
 - Phase 3 procurement workflow: functional upload-to-analysis pipeline, vendor scoring, vendor endpoint, procurement-report endpoint, and real-time events.
 - Phase 4 dashboard: functional core pages with live fetches and Socket.IO refresh hooks. E2E Playwright tests are still not installed.
@@ -34,7 +34,7 @@ The only intentionally missing platform dependency is the real Lobster Trap inte
 ## Follow-Up Checklist
 
 1. Apply `supabase/migrations/001_initial_schema.sql` to the real Supabase project.
-2. Fill `apps/backend/.env` and `apps/frontend/.env.local` with real Supabase, Gemini, and deployment URLs.
+2. Fill `apps/backend/.env` and `apps/frontend/.env.local` with real Supabase, OpenRouter, and deployment URLs.
 3. Add the real Lobster Trap SDK/API logic inside `inspectWithLobsterTrap`.
 4. Add a demo seed script that inserts documents, procurement analyses, governance events, and audit logs.
 5. Add frontend component tests and Playwright E2E tests for upload-to-dashboard and audit export flows.

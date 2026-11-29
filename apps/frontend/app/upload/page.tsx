@@ -77,7 +77,7 @@ export default function UploadPage() {
         <div>
           <h1 className="m-0 text-2xl font-black">Upload Center</h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-[rgba(245,245,245,0.58)]">
-            Stage procurement documents for inspection, Gemini analysis, and Supabase vendor-risk persistence.
+            Stage procurement documents for inspection, OpenRouter analysis, and Supabase vendor-risk persistence.
           </p>
         </div>
 
@@ -112,7 +112,7 @@ export default function UploadPage() {
                         <tr key={`${vendor.vendor_name ?? vendor.name}-${vendor.anomaly_score ?? vendor.score}`}>
                           <td className="py-3 pr-4 font-semibold">{vendor.vendor_name ?? vendor.name ?? "Unknown vendor"}</td>
                           <td className="py-3 pr-4"><Badge tone={toneFromSeverity(vendor.risk_level ?? vendor.risk)}>{vendor.risk_level ?? vendor.risk ?? "medium"}</Badge></td>
-                          <td className="py-3 pr-4 text-[#ff0f7b]">{Math.round(Number(vendor.anomaly_score ?? vendor.score ?? 0))}</td>
+                          <td className={`py-3 pr-4 ${Number(vendor.anomaly_score ?? vendor.score ?? 0) > 80 ? "text-[#C93636]" : Number(vendor.anomaly_score ?? vendor.score ?? 0) > 30 ? "text-[#A96800]" : "text-[#245C3A]"}`}>{Math.round(Number(vendor.anomaly_score ?? vendor.score ?? 0))}</td>
                           <td className="py-3 pr-4 text-[rgba(245,245,245,0.62)]">{vendor.suspicious_claim ?? "No suspicious claim recorded"}</td>
                         </tr>
                       ))}

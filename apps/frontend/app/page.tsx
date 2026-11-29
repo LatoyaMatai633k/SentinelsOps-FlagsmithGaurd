@@ -145,15 +145,15 @@ export default function DashboardPage() {
       <div className="mx-auto flex max-w-7xl flex-col gap-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="m-0 text-[32px] font-black tracking-[-0.03em] leading-[1.1] bg-gradient-to-br from-white to-white/70 bg-clip-text text-transparent">
+            <h1 className="m-0 text-[28px] font-bold tracking-[-0.02em] leading-[1.2] text-[#202820]">
               Command Dashboard
             </h1>
-            <p className="mt-2 max-w-[500px] text-sm leading-[1.6] text-[rgba(245,245,245,0.58)]">
+            <p className="mt-2 max-w-[500px] text-sm leading-[1.6] text-[#68736B]">
               Live procurement, AI governance, and vendor-risk posture in one operational view.
             </p>
           </div>
-          <div className="inline-flex items-center gap-2 rounded-md border border-[rgba(255,15,123,0.18)] bg-[rgba(255,15,123,0.08)] px-4 py-2 text-xs font-bold text-[#ff0f7b] tracking-[0.05em] uppercase backdrop-blur-sm transition-all duration-300 hover:border-[rgba(255,15,123,0.35)]">
-            <span className="w-2 h-2 rounded-full bg-[#ff0f7b] shadow-[0_0_8px_#ff0f7b] animate-pulse" />
+          <div className="inline-flex items-center gap-2 rounded-md border border-[#3F7651] bg-[#E8F0E9] px-4 py-2 text-xs font-bold text-[#245C3A] tracking-[0.05em] uppercase">
+            <span className="w-2 h-2 rounded-full bg-[#245C3A]" />
             {loading ? "Loading live data" : "Live backend view"}
           </div>
         </div>
@@ -303,10 +303,10 @@ export default function DashboardPage() {
                     <td className="px-6 py-4 font-semibold text-sm">{vendor.name}</td>
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <span className="w-8 font-bold text-[#ff0f7b] font-mono text-[15px]">{vendor.score}</span>
-                        <div className="h-1.5 w-24 overflow-hidden rounded-full bg-[rgba(255,255,255,0.06)]">
+                        <span className={`w-8 font-bold font-mono text-[15px] ${vendor.risk === "critical" ? "text-[#C93636]" : vendor.risk === "high" || vendor.risk === "medium" ? "text-[#A96800]" : "text-[#245C3A]"}`}>{vendor.score}</span>
+                        <div className="h-1.5 w-24 overflow-hidden rounded-full bg-[#DDE5DE]">
                           <div 
-                            className="h-full rounded-full bg-gradient-to-r from-[#ff0f7b] to-[#ff5aa0] transition-all duration-800 ease-out relative after:content-[''] after:absolute after:right-0 after:top-0 after:bottom-0 after:w-5 after:bg-gradient-to-r after:from-transparent after:to-white/30" 
+                            className={`h-full rounded-full transition-all duration-300 ${vendor.risk === "critical" ? "bg-[#C93636]" : vendor.risk === "high" || vendor.risk === "medium" ? "bg-[#E99A22]" : "bg-[#245C3A]"}`} 
                             style={{ width: `${vendor.score}%` }} 
                           />
                         </div>

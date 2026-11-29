@@ -9,7 +9,7 @@ export function Shell({ children }: { children: ReactNode }) {
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <section
-      className={`rounded-lg border border-[rgba(255,15,123,0.18)] bg-[rgba(17,17,17,0.88)] shadow-[0_0_20px_rgba(255,15,123,0.05),0_4px_24px_rgba(0,0,0,0.35)] backdrop-blur ${className}`}
+      className={`rounded-lg border border-[#DDE5DE] bg-white shadow-sm ${className}`}
     >
       {children}
     </section>
@@ -26,11 +26,11 @@ export function Badge({
   className?: string;
 }) {
   const styles = {
-    critical: "border-[#ff0f7b55] bg-[rgba(255,15,123,0.15)] text-[#ff0f7b]",
-    high: "border-[#ff640055] bg-[rgba(255,100,0,0.15)] text-[#ff6400]",
-    medium: "border-[#ffb80055] bg-[rgba(255,184,0,0.15)] text-[#ffb800]",
-    low: "border-[#00c87855] bg-[rgba(0,200,120,0.15)] text-[#00c878]",
-    info: "border-[#6496ff55] bg-[rgba(100,150,255,0.15)] text-[#6496ff]",
+    critical: "border-[#C93636] bg-[#FCE8E8] text-[#C93636]",
+    high: "border-[#E99A22] bg-[#FFF1D6] text-[#8A5600]",
+    medium: "border-[#E99A22] bg-[#FFF1D6] text-[#8A5600]",
+    low: "border-[#3F7651] bg-[#E8F0E9] text-[#245C3A]",
+    info: "border-[#DDE5DE] bg-[#F6F8F6] text-[#68736B]",
   };
 
   return (
@@ -52,17 +52,17 @@ export function Metric({
   className?: string;
 }) {
   const color = {
-    critical: "text-[#ff0f7b]",
-    high: "text-[#ff6400]",
-    medium: "text-[#ffb800]",
-    low: "text-[#00c878]",
-    info: "text-[#6496ff]",
+    critical: "text-[#C93636]",
+    high: "text-[#E99A22]",
+    medium: "text-[#E99A22]",
+    low: "text-[#245C3A]",
+    info: "text-[#68736B]",
   }[tone];
 
   return (
     <Card className={className || "p-5"}>
       <div className={`text-3xl font-black ${color}`}>{value}</div>
-      <div className="mt-2 text-xs uppercase tracking-[0.16em] text-[rgba(245,245,245,0.46)]">{label}</div>
+      <div className="mt-2 text-xs uppercase tracking-[0.16em] text-[#68736B]">{label}</div>
     </Card>
   );
 }

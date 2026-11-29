@@ -14,7 +14,7 @@ export type LobsterTrapContext = {
 
 export async function inspectWithLobsterTrap(
   prompt: string,
-  context: LobsterTrapContext
+  context: LobsterTrapContext = {}
 ): Promise<LobsterTrapVerdict | null> {
   const baseUrl = process.env.LOBSTER_TRAP_KEY;
 
@@ -36,7 +36,7 @@ export async function inspectWithLobsterTrap(
         ...(context.source && { "_lobstertrap-source": context.source }),
       },
       body: JSON.stringify({
-        model: "gemini-2.0-flash",
+        model: process.env.LOBSTER_TRAP_MODEL?.trim() || "lobster-trap-inspection",
         messages: [{ role: "user", content: prompt }],
         // Signal to Lobster Trap this is an inspection-only call
         stream: false,

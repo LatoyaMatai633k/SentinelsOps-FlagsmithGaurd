@@ -18,10 +18,10 @@ const MOCK_USER = {
 // ─── MOCK DATA ────────────────────────────────────────────────────────────────
 const MOCK_THREATS = [
   { id: "evt-001", event_type: "injection_detected", severity: "critical", message: "Prompt injection attempt detected in procurement module", metadata: { source_agent: "GPT-Auditor-1", target_system: "ProcurementAPI", ip_address: "192.168.1.45" }, created_at: new Date(Date.now() - 120000).toISOString() },
-  { id: "evt-002", event_type: "policy_violated", severity: "high", message: "Policy GP-03 violated: unauthorized data exfiltration attempt", metadata: { source_agent: "GeminiProcure-2", target_system: "VendorDB", ip_address: "10.0.0.12" }, created_at: new Date(Date.now() - 300000).toISOString() },
+  { id: "evt-002", event_type: "policy_violated", severity: "high", message: "Policy GP-03 violated: unauthorized data exfiltration attempt", metadata: { source_agent: "ProcureAgent-2", target_system: "VendorDB", ip_address: "10.0.0.12" }, created_at: new Date(Date.now() - 300000).toISOString() },
   { id: "evt-003", event_type: "anomaly_detected", severity: "medium", message: "Unusual API call pattern from agent GPT-Auditor-3", metadata: { source_agent: "GPT-Auditor-3", target_system: "AuditLog", ip_address: "172.16.0.5" }, created_at: new Date(Date.now() - 600000).toISOString() },
   { id: "evt-004", event_type: "unauthorized_access", severity: "critical", message: "Unauthorized access to restricted procurement data", metadata: { source_agent: "ExternalBot-7", target_system: "FinanceAPI", ip_address: "203.45.67.89" }, created_at: new Date(Date.now() - 900000).toISOString() },
-  { id: "evt-005", event_type: "injection_detected", severity: "high", message: "SQL injection pattern detected in vendor query", metadata: { source_agent: "GeminiProcure-1", target_system: "VendorDB", ip_address: "10.0.1.33" }, created_at: new Date(Date.now() - 1200000).toISOString() },
+  { id: "evt-005", event_type: "injection_detected", severity: "high", message: "SQL injection pattern detected in vendor query", metadata: { source_agent: "ProcureAgent-1", target_system: "VendorDB", ip_address: "10.0.1.33" }, created_at: new Date(Date.now() - 1200000).toISOString() },
   { id: "evt-006", event_type: "policy_violated", severity: "low", message: "Agent exceeded rate limit on document analysis endpoint", metadata: { source_agent: "GPT-Auditor-2", target_system: "DocAnalysis", ip_address: "192.168.2.10" }, created_at: new Date(Date.now() - 1800000).toISOString() },
   { id: "evt-007", event_type: "anomaly_detected", severity: "medium", message: "Suspicious pricing anomaly detected in Vendor contract #VN-4421", metadata: { source_agent: "ProcureBot-4", target_system: "ContractMgr", ip_address: "10.0.2.88" }, created_at: new Date(Date.now() - 2400000).toISOString() },
   { id: "evt-008", event_type: "unauthorized_access", severity: "high", message: "Cross-tenant data access attempt blocked by GP-01", metadata: { source_agent: "ExternalBot-3", target_system: "TenantAPI", ip_address: "198.51.100.4" }, created_at: new Date(Date.now() - 3000000).toISOString() },
@@ -32,7 +32,7 @@ const MOCK_THREATS = [
 const MOCK_AUDIT = [
   { id: "aud-001", event_type: "injection_detected", severity: "critical", message: "Prompt injection blocked — procurement module", metadata: { policy: "GP-01", agent: "GPT-Auditor-1" }, created_at: new Date(Date.now() - 60000).toISOString() },
   { id: "aud-002", event_type: "document_upload", severity: "info", message: "Vendor contract uploaded — TechCorp Ltd", metadata: { doc_id: "doc-9981", size: "2.4MB" }, created_at: new Date(Date.now() - 360000).toISOString() },
-  { id: "aud-003", event_type: "policy_violated", severity: "high", message: "GP-03 triggered — data scope exceeded", metadata: { policy: "GP-03", agent: "GeminiProcure-2" }, created_at: new Date(Date.now() - 720000).toISOString() },
+  { id: "aud-003", event_type: "policy_violated", severity: "high", message: "GP-03 triggered — data scope exceeded", metadata: { policy: "GP-03", agent: "ProcureAgent-2" }, created_at: new Date(Date.now() - 720000).toISOString() },
   { id: "aud-004", event_type: "analysis_complete", severity: "info", message: "Procurement analysis complete — anomaly score 87", metadata: { doc_id: "doc-9978", vendor: "NexaTech" }, created_at: new Date(Date.now() - 1440000).toISOString() },
   { id: "aud-005", event_type: "injection_detected", severity: "high", message: "Cross-prompt injection attempt blocked", metadata: { policy: "GP-02", agent: "ExternalBot-7" }, created_at: new Date(Date.now() - 2160000).toISOString() },
   { id: "aud-006", event_type: "document_upload", severity: "info", message: "RFQ document processed — GlobalSupply Inc", metadata: { doc_id: "doc-9975", size: "1.1MB" }, created_at: new Date(Date.now() - 3600000).toISOString() },
@@ -42,10 +42,10 @@ const MOCK_AUDIT = [
 
 const MOCK_AGENTS = [
   { id: "ag-01", name: "GPT-Auditor-1", current_task: "Scanning procurement batch #PR-2241", status: "active", risk_score: 12, last_seen: new Date(Date.now() - 30000).toISOString() },
-  { id: "ag-02", name: "GeminiProcure-2", current_task: "Analyzing vendor contracts for anomalies", status: "active", risk_score: 34, last_seen: new Date(Date.now() - 60000).toISOString() },
+  { id: "ag-02", name: "ProcureAgent-2", current_task: "Analyzing vendor contracts for anomalies", status: "active", risk_score: 34, last_seen: new Date(Date.now() - 60000).toISOString() },
   { id: "ag-03", name: "GPT-Auditor-3", current_task: "Monitoring API call patterns", status: "monitoring", risk_score: 67, last_seen: new Date(Date.now() - 120000).toISOString() },
   { id: "ag-04", name: "ProcureBot-4", current_task: "Cross-referencing vendor pricing data", status: "flagged", risk_score: 89, last_seen: new Date(Date.now() - 300000).toISOString() },
-  { id: "ag-05", name: "GeminiProcure-1", current_task: "Document classification — batch #DC-441", status: "active", risk_score: 8, last_seen: new Date(Date.now() - 45000).toISOString() },
+  { id: "ag-05", name: "ProcureAgent-1", current_task: "Document classification — batch #DC-441", status: "active", risk_score: 8, last_seen: new Date(Date.now() - 45000).toISOString() },
   { id: "ag-06", name: "GPT-Auditor-2", current_task: "Idle — awaiting next task assignment", status: "monitoring", risk_score: 5, last_seen: new Date(Date.now() - 600000).toISOString() },
 ];
 
